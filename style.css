@@ -1,0 +1,38 @@
+
+/* Custom focus ring matching the amber taco-truck theme */
+#forecast-btn:focus-visible,
+#city:focus-visible,
+#days:focus-visible {
+  outline: none;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 0.25rem rgba(245, 158, 11, 0.35);
+}
+
+/* Subtle hover lift on the main action button */
+#forecast-btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#forecast-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25);
+}
+
+#forecast-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Keep the container readable on wide screens */
+main.container {
+  max-width: 720px;
+}
+
+/* Polish the forecast list items */
+#results .list-group-item {
+  border-left: 4px solid #f59e0b;
+  transition: background-color 0.15s ease;
+}
+
+#results .list-group-item:hover {
+  background-color: #fffbeb;
+}
