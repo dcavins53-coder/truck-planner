@@ -1,4 +1,4 @@
-const citySelect = document.getElementById("city");
+const proxyUrl = "https://proxy-key2-1.onrender.com/chat";
 const daysInput = document.getElementById("days");
 const forecastBtn = document.getElementById("forecast-btn");
 const statusEl = document.getElementById("status");
@@ -29,7 +29,7 @@ const weatherDescriptions = {
 async function fetchForecast() {
   const coords = citySelect.value; // e.g., "latitude=30.82&longitude=-92.66"
   const cityName = citySelect.options[citySelect.selectedIndex].text;
-  const days = Math.min(Math.max(parseInt(daysInput.value, 10) || 3, 1), 16);
+  const days = daysInput.value;
 
   statusEl.textContent = `Loading ${days}-day forecast for ${cityName}...`;
   statusEl.className = "fw-bold text-secondary";
@@ -67,17 +67,32 @@ async function fetchForecast() {
 
       const li = document.createElement("li");
       li.className = "list-group-item d-flex justify-content-between align-items-center";
-      li.innerHTML = `
-        <div>
-          <strong>${dateLabel}</strong> — ${condition}
-          <div class="small text-secondary">High: ${high}°F | Low: ${low}°F</div>
-        </div>
-        <span class="badge ${badgeClass} rounded-pill">${badgeText}</span>
-      `;
+
+      const infoDiv = document.createElement("div");
+
+      const dateStrong = document.createElement("strong");
+      dateStrong.textContent = dateLabel;
+
+      const conditionText = document.createTextNode(` — ${condition}`);
+
+      const tempDiv = document.createElement("div");
+      tempDiv.className = "small text-secondary";
+      tempDiv.textContent = `High: ${high}°F | Low: ${low}°F`;
+
+      infoDiv.appendChild(dateStrong);
+      infoDiv.appendChild(conditionText);
+      infoDiv.appendChild(tempDiv);
+
+      const badgeSpan = document.createElement("span");
+      badgeSpan.className = `badge ${badgeClass} rounded-pill`;
+      badgeSpan.textContent = badgeText;
+
+      li.appendChild(infoDiv);
+      li.appendChild(badgeSpan);
       resultsList.appendChild(li);
     });
   } catch (err) {
-    statusEl.textContent = "Could not load forecast. Please try again.";
+    statusEl.textContent = "Could not load forecast. Pick 1 to 16 days and try again.";
     statusEl.className = "fw-bold text-danger";
     console.error(err);
   } finally {
