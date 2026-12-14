@@ -1,4 +1,4 @@
-const proxyUrl = "https://proxy-key2-1.onrender.com/chat";
+const citySelect = document.getElementById("city");
 const daysInput = document.getElementById("days");
 const forecastBtn = document.getElementById("forecast-btn");
 const statusEl = document.getElementById("status");
@@ -33,7 +33,7 @@ async function fetchForecast() {
 
   statusEl.textContent = `Loading ${days}-day forecast for ${cityName}...`;
   statusEl.className = "fw-bold text-secondary";
-  resultsList.innerHTML = "";
+  resultsList.textContent = "";
   forecastBtn.disabled = true;
 
   const url = `https://api.open-meteo.com/v1/forecast?${coords}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=${days}`;
@@ -65,6 +65,7 @@ async function fetchForecast() {
       const badgeClass = isGoodWeather ? "bg-success" : "bg-warning text-dark";
       const badgeText = isGoodWeather ? "Great Truck Day" : `${rainChance}% Rain`;
 
+      // Build row safely with createElement and textContent
       const li = document.createElement("li");
       li.className = "list-group-item d-flex justify-content-between align-items-center";
 
@@ -92,7 +93,7 @@ async function fetchForecast() {
       resultsList.appendChild(li);
     });
   } catch (err) {
-    statusEl.textContent = "Could not load forecast. Pick 1 to 16 days and try again.";
+    statusEl.textContent = "Could not load forecast. Pick 1 to 20 days try again";
     statusEl.className = "fw-bold text-danger";
     console.error(err);
   } finally {
