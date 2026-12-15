@@ -11,5 +11,4 @@ Pick a target city in Louisiana—starting with Oakdale, LA—and the number of 
 ## API
 - **Open-Meteo Weather Forecast API**: https://proxy-key2-1.onrender.com
 
-## Live site
- https://dcavins53-coder.github.io/truck-planner/
+## Live site https://dcavins53-coder.github.io/truck-planner/
