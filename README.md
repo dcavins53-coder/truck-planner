@@ -9,6 +9,6 @@ Pick a target city in Louisiana—starting with Oakdale, LA—and the number of 
 - **Days**: Sets the `forecast_days` parameter (from 1 to 16), controlling how many daily forecast rows are returned and displayed.
 
 ## API
-- **Open-Meteo Weather Forecast API**: https://proxy-key2-1.onrender.com
+Open-Meteo docs: https://open-meteo.com/en/docs.
 
 ## Live site https://dcavins53-coder.github.io/truck-planner/
