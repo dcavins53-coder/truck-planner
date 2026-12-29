@@ -33,7 +33,7 @@ async function fetchForecast() {
 
   statusEl.textContent = `Loading ${days}-day forecast for ${cityName}...`;
   statusEl.className = "fw-bold text-secondary";
-  resultsList.innerHTML = "";
+  resultsList.textContent = "";
   forecastBtn.disabled = true;
 
   const url = `https://api.open-meteo.com/v1/forecast?${coords}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=${days}`;
@@ -43,7 +43,13 @@ async function fetchForecast() {
     if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
 
     const data = await response.json();
-    const { time, weather_code, temperature_2m_max, temperature_2m_min, precipitation_probability_max } = data.daily;
+    const {
+      time,
+      weather_code,
+      temperature_2m_max,
+      temperature_2m_min,
+      precipitation_probability_max,
+    } = data.daily;
 
     statusEl.textContent = `${days}-Day Forecast for ${cityName}`;
     statusEl.className = "fw-bold text-dark";
@@ -77,7 +83,7 @@ async function fetchForecast() {
 
       const tempDiv = document.createElement("div");
       tempDiv.className = "small text-secondary";
-      tempDiv.textContent = `High: ${high}°F | Low: ${low}°F`;
+      tempDiv.textContent = `High: ${high}°F · Low: ${low}°F · Rain: ${rainChance}%`;
 
       infoDiv.appendChild(dateStrong);
       infoDiv.appendChild(conditionText);
